@@ -1,26 +1,22 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+﻿import type { Metadata } from "next";
+import { Oxanium } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const oxanium = Oxanium({
+  variable: "--font-oxanium",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "DevParade — Portafolio de desarrollador",
+  title: "DevParade — Developer Portfolio",
   description:
-    "Portafolio de desarrollador: proyectos, ideas y soluciones digitales creadas con intención.",
+    "A developer portfolio for projects, ideas, and digital solutions built with care.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${oxanium.variable} h-full antialiased`}>
       <body className="min-h-full">{children}</body>
     </html>
   );
