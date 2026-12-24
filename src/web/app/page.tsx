@@ -1,8 +1,7 @@
 ﻿import Image from "next/image";
 import Link from "next/link";
 import ThemeToggle from "./components/theme-toggle";
-
-const projects: Array<{ title: string; description: string; language: string }> = [];
+import ProjectList from "./components/project-list";
 
 export default function Home() {
   return (
@@ -63,22 +62,7 @@ export default function Home() {
             <div><p className="eyebrow">SELECTED WORK</p><h2>Projects<span className="wordmark-dot">.</span></h2></div>
             <p>A growing collection of ideas, experiments, and solutions taking shape here.</p>
           </div>
-          {projects.length > 0 ? (
-            <div className="project-grid">
-              {projects.map((project) => (
-                <article className="project-card" key={project.title}>
-                  <div className="project-card-art"><span>{project.language}</span><b aria-hidden="true">↗</b></div>
-                  <div className="project-card-copy"><p className="eyebrow">PROJECT</p><h3>{project.title}</h3><p>{project.description}</p></div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="projects-empty">
-              <div className="empty-icon" aria-hidden="true">&lt;/&gt;</div>
-              <div><p className="empty-kicker">IN PROGRESS</p><h3>Projects will come from GitHub.</h3><p>Once the API is connected, your selected repositories will appear here.</p></div>
-              <span className="empty-index">00 — 00</span>
-            </div>
-          )}
+          <ProjectList />
         </div>
       </section>
 
@@ -124,4 +108,3 @@ export default function Home() {
     </main>
   );
 }
-

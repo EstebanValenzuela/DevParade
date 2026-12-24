@@ -1,17 +1,28 @@
 ﻿using DevParade.Api.Models;
+using DevParade.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DevParade.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public sealed class ProjectsController : ControllerBase
+public sealed class ProjectsController(GitHubProjectsService projectsService) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<ProjectResponse>), StatusCodes.Status200OK)]
-    public ActionResult<IReadOnlyList<ProjectResponse>> GetProjects()
+    [ProducesResponseType(StatusCodes.Status502BadGateway)]
+    public async Task<ActionResult<IReadOnlyList<ProjectResponse>>> GetProjects(CancellationToken cancellationToken)
     {
-        // Repository selection and GitHub synchronization will be added in a later step.
-        return Ok(Array.Empty<ProjectResponse>());
+        try
+        {
+            var projects = await projectsService.GetProjectsAsync(cancellationToken);
+            return Ok(projects);
+        }
+        catch (HttpRequestException)
+        {
+            return Problem(
+                title: "GitHub projects are temporarily unavailable.",
+                statusCode: StatusCodes.Status502BadGateway);
+        }
     }
 }

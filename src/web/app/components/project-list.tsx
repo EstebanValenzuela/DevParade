@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 
@@ -14,7 +14,7 @@ type Project = {
 type ProjectState =
   | { status: "loading" }
   | { status: "ready"; projects: Project[] }
-  | { status: "error" };
+  | { status: "error"; message: string };
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5288";
 
@@ -32,7 +32,14 @@ export default function ProjectList() {
         });
 
         if (!response.ok) {
-          throw new Error(`Projects request failed with status ${response.status}`);
+          let message = `Projects request failed with status ${response.status}`;
+          try {
+            const problem = (await response.json()) as { title?: string };
+            if (problem.title) message = problem.title;
+          } catch {
+            // Keep the status-based message if the API did not return JSON.
+          }
+          throw new Error(message);
         }
 
         const projects = (await response.json()) as Project[];
@@ -41,9 +48,9 @@ export default function ProjectList() {
         }
 
         setState({ status: "ready", projects });
-      } catch {
+      } catch (error) {
         if (!controller.signal.aborted) {
-          setState({ status: "error" });
+          setState({ status: "error", message: error instanceof Error ? error.message : "An unexpected error occurred." });
         }
       }
     }
@@ -60,7 +67,7 @@ export default function ProjectList() {
     return (
       <div className="projects-empty projects-error" role="alert">
         <div className="empty-icon" aria-hidden="true">!</div>
-        <div><p className="empty-kicker">CONNECTION ISSUE</p><h3>Projects could not be loaded.</h3><p>Start the DevParade API and try again.</p></div>
+        <div><p className="empty-kicker">CONNECTION ISSUE</p><h3>Projects could not be loaded.</h3><p>{state.message}</p></div>
       </div>
     );
   }

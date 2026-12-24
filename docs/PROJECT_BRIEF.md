@@ -54,6 +54,8 @@ Crear un sitio web público que presente el perfil profesional de un desarrollad
 | Cuenta de GitHub para iniciar sesión | Una cuenta específica, autorizada previamente en la configuración segura del servidor |
 | Registro público | No permitido |
 | Origen de proyectos | Sincronización automática desde GitHub |
+| Repositorios iniciales | EstebanITLA/BookManager y EstebanValenzuela/VoleyScore |
+| Cuentas de origen | Se permiten repositorios seleccionados de cuentas de GitHub distintas |
 | Stack | Next.js con React y TypeScript; ASP.NET Core Web API; PostgreSQL; Docker; GitHub Actions |
 
 El acceso con GitHub comprobará el identificador único de la cuenta autorizada. Una autenticación correcta de cualquier otra cuenta no otorgará permisos administrativos.
